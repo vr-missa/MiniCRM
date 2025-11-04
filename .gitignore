@@ -361,3 +361,6 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+/src/Api/customers.db
+/src/Api/customers.db-shm
+/src/Api/customers.db-wal
