@@ -27,11 +27,24 @@ builder.Services.AddMediatR(cfg => cfg.RegisterServicesFromAssembly(typeof(GetAl
 builder.Services.AddControllers()
     .AddFluentValidation(fv => fv.RegisterValidatorsFromAssemblyContaining<CreateCustomerCommandValidator>());
 
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("AllowReactApp",
+        policy =>
+        {
+            policy.WithOrigins("http://localhost:5173")
+                  .AllowAnyHeader()
+                  .AllowAnyMethod();
+        });
+});
+
 // Infrastructure registration
 builder.Services.AddScoped<ICustomerRepository, CustomerRepository>();
 
 builder.Services.AddEndpointsApiExplorer();
 var app = builder.Build();
+
+
 
 // Ensure DB created (simple approach)
 using (var scope = app.Services.CreateScope())
@@ -40,6 +53,8 @@ using (var scope = app.Services.CreateScope())
     db.Database.EnsureCreated();
 }
 
+app.UseHttpsRedirection();
+app.UseCors("AllowReactApp");
 app.MapControllers();
 
 app.Run();
