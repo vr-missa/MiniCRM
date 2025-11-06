@@ -13,14 +13,14 @@ namespace Api.Controllers
         private readonly IMediator _mediator;
         public CustomersController(IMediator mediator) => _mediator = mediator;
 
-        [HttpGet("GetAllCustomers")]
+        [HttpGet]
         public async Task<ActionResult<List<CustomerDto>>> GetAll()
         {
             var result = await _mediator.Send(new GetAllCustomersQuery());
             return Ok(result);
         }
 
-        [HttpGet("GetCustomerDetailsById/{id:int}")]
+        [HttpGet("{id:int}")]
         public async Task<ActionResult<CustomerDto>> GetById(int id)
         {
             var dto = await _mediator.Send(new GetCustomerByIdQuery(id));
@@ -28,14 +28,14 @@ namespace Api.Controllers
             return Ok(dto);
         }
 
-        [HttpPost("AddNewCustomer")]
+        [HttpPost]
         public async Task<ActionResult<int>> Create([FromBody] CreateCustomerCommand command)
         {
             var id = await _mediator.Send(command);
             return CreatedAtAction(nameof(GetById), new { id }, id);
         }
 
-        [HttpDelete("DeleteCustomer/{id:int}")]
+        [HttpDelete("{id:int}")]
         public async Task<IActionResult> Delete(int id)
         {
             await _mediator.Send(new DeleteCustomerCommand(id));
